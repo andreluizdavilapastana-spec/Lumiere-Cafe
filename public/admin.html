@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administração | Lumière Café</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a href="/" class="logo">LUMIÈRE CAFÉ</a>
+    <nav class="menu">
+      <a href="#admin-cardapio">Cardápio</a>
+      <a href="#admin-mensagens">Mensagens</a>
+      <a href="/">← Voltar ao site</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- CRUD DO CARDÁPIO -->
+    <section id="admin-cardapio" class="secao escura">
+      <h2 id="tituloForm">Novo item do cardápio</h2>
+
+      <form id="formItem" class="formulario admin-form" novalidate>
+        <input type="hidden" id="itemId">
+
+        <div class="linha">
+          <div class="campo">
+            <label for="itemNome">Nome</label>
+            <input type="text" id="itemNome" placeholder="Ex.: Cappuccino">
+          </div>
+          <div class="campo">
+            <label for="itemPreco">Preço (R$)</label>
+            <input type="number" id="itemPreco" step="0.01" placeholder="Ex.: 12.50">
+          </div>
+        </div>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="itemCategoria">Categoria</label>
+            <select id="itemCategoria">
+              <option value="">Escolha...</option>
+              <option value="cafe">Cafés</option>
+              <option value="chocolate">Chocolates</option>
+              <option value="gelado">Gelados</option>
+              <option value="comida">Comidas &amp; Doces</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="itemTag">Etiqueta</label>
+            <select id="itemTag">
+              <option value="">Escolha...</option>
+              <option>Quente</option>
+              <option>Gelado</option>
+              <option>Fresco</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="itemDescricao">Descrição</label>
+        <input type="text" id="itemDescricao" placeholder="Ex.: Espresso com leite vaporizado">
+
+        <small class="erro" id="erroItem"></small>
+        <p class="aviso-ok" id="okItem"></p>
+
+        <div class="admin-botoes">
+          <button type="submit" class="botao" id="btnSalvar">Cadastrar</button>
+          <button type="button" class="botao secundario" id="btnCancelar" hidden>Cancelar edição</button>
+        </div>
+      </form>
+
+      <h2 style="margin-top:4rem">Itens cadastrados</h2>
+      <div class="rolagem" style="background:#fff; color:#121212; padding:1rem; border-radius:6px;">
+        <table class="tabela">
+          <thead>
+            <tr><th>Nome</th><th>Categoria</th><th>Etiqueta</th><th>Preço</th><th>Descrição</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="listaItens"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MENSAGENS DO FORMULÁRIO DE CONTATO -->
+    <section id="admin-mensagens" class="secao">
+      <h2>Mensagens recebidas</h2>
+      <div class="rolagem">
+        <table class="tabela">
+          <thead>
+            <tr><th>Data</th><th>Nome</th><th>E-mail</th><th>Unidade</th><th>Mensagem</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="listaMensagens"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span>© 2026 Lumière Café · Projeto acadêmico</span>
+    <span>Área administrativa</span>
+  </footer>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

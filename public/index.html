@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumière Café | Cafeteria & Artesanal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- TOPO -->
+  <header class="topo">
+    <a href="#inicio" class="logo">LUMIÈRE CAFÉ</a>
+    <nav class="menu">
+      <a href="#unidades">Unidades</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- TELA INICIAL (HERO COM IMAGEM DE FUNDO BONITINHA) -->
+    <section id="inicio" class="hero">
+      <div class="hero-conteudo">
+        <p class="etiqueta">Grãos selecionados e aconchego</p>
+        <h1>O melhor café<br>para o seu dia<br>começar bem.</h1>
+        <p>Espressos perfeitos, chocolates cremosos e acompanhamentos frescos preparados todos os dias para você.</p>
+        <a href="#cardapio" class="botao">Ver cardápio</a>
+      </div>
+    </section>
+
+    <!-- UNIDADES -->
+    <section id="unidades" class="secao">
+      <h2>Nossas unidades</h2>
+      <div class="grade">
+        <article class="cartao">
+          <h3>Unidade Centro</h3>
+          <p>Rua das Flores, 120<br>Centro - SP</p>
+          <p>Seg a sex: 7h às 20h<br>Sáb e dom: 8h às 18h</p>
+          <p>(11) 3222-0000</p>
+        </article>
+        <article class="cartao">
+          <h3>Unidade Jardins</h3>
+          <p>Av. Paulista, 1500<br>Jardins - SP</p>
+          <p>Seg a sex: 8h às 21h<br>Sáb e dom: 9h às 19h</p>
+          <p>(11) 3255-0000</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CARDÁPIO EXPANDIDO -->
+    <section id="cardapio" class="secao escura">
+      <h2>Cardápio</h2>
+
+      <div class="filtros">
+        <button class="filtro ativo" data-filtro="todos">Todos</button>
+        <button class="filtro" data-filtro="cafe">Cafés</button>
+        <button class="filtro" data-filtro="chocolate">Chocolates</button>
+        <button class="filtro" data-filtro="gelado">Gelados</button>
+        <button class="filtro" data-filtro="comida">Comidas & Doces</button>
+      </div>
+
+      <div class="grade" id="listaCardapio">
+        <!-- os itens são criados pelo js/script.js a partir do banco de dados -->
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="secao">
+      <h2>Sobre o Lumière Café</h2>
+      <p class="texto">Nossa cafeteria nasceu do amor por bons momentos e cafés excepcionais. Criamos um espaço acolhedor para você desacelerar, saborear um doce fresquinho e aproveitar o seu dia com tranquilidade.</p>
+      <img src="img/sobre.jpg" alt="Interior aconchegante da cafeteria" class="foto">
+    </section>
+
+    <!-- GALERIA DE MOMENTOS (COM MAIS IMAGENS BONITAS) -->
+    <section id="galeria" class="secao">
+      <h2>Galeria</h2>
+      <div class="grade">
+        <img src="img/galeria1.jpg"  class="foto">
+        <img src="img/galeria2.jpg"  class="foto">
+        <img src="img/galeria3.jpg"  class="foto">
+        <img src="img/galeria4.jpg"  class="foto">
+        <img src="img/galeria5.webp" class="foto">
+        <img src="img/galeria6.jpg" class="foto">
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="secao escura">
+      <h2>Fale com a gente</h2>
+      <form id="formContato" class="formulario" novalidate>
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" placeholder="Seu nome">
+        <small class="erro" id="erroNome"></small>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="voce@email.com">
+        <small class="erro" id="erroEmail"></small>
+
+        <label for="unidade">Unidade</label>
+        <select id="unidade">
+          <option>Unidade Centro</option>
+          <option>Unidade Jardins</option>
+        </select>
+
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" rows="4" placeholder="Escreva aqui"></textarea>
+        <small class="erro" id="erroMensagem"></small>
+
+        <button type="submit" class="botao">Enviar</button>
+        <small class="erro" id="erroServidor"></small>
+        <p id="sucesso" class="sucesso"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape">
+    <span>© 2026 Lumière Café · Projeto acadêmico</span>
+    <span>São Paulo · SP · <a href="/admin.html">Área administrativa</a></span>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

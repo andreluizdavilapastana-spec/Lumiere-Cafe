@@ -1,0 +1,13 @@
+{
+  "name": "lumiere-cafe",
+  "version": "1.0.0",
+  "description": "Projeto Final de Programação Web - Lumière Café com Express e SQLite",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

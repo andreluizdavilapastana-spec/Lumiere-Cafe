@@ -1,0 +1,24 @@
+/* Estilos extras só da página admin.html (o resto vem do style.css) */
+#admin-cardapio { padding-top: 8rem; }
+
+.admin-form .linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.admin-form .campo { display: flex; flex-direction: column; gap: .4rem; }
+.admin-botoes { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.admin-botoes .botao { margin-top: 1.5rem; }
+.botao.secundario { background: transparent; color: var(--branco); }
+.botao.secundario:hover { background: var(--branco); color: var(--preto); }
+.formulario.admin-form { max-width: 900px; }
+
+.rolagem { overflow-x: auto; }
+.tabela { width: 100%; border-collapse: collapse; min-width: 640px; }
+.tabela th, .tabela td { text-align: left; padding: .7rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top; font-size: .9rem; }
+.tabela th { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: #555; }
+.acoes { display: flex; gap: .4rem; }
+.mini {
+  padding: .35rem .8rem; font-size: .8rem; cursor: pointer;
+  border: 1px solid var(--preto); background: transparent; color: var(--preto); border-radius: 4px;
+}
+.mini:hover { background: var(--preto); color: var(--branco); }
+.mini.perigo { border-color: #c0392b; color: #c0392b; }
+.mini.perigo:hover { background: #c0392b; color: var(--branco); }
+.aviso-ok { color: #e2a93b; font-weight: 700; margin-top: 1rem; }

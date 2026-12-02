@@ -1,0 +1,114 @@
+/* 1. RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* 2. CORES */
+:root {
+  --preto: #121212;
+  --branco: #ffffff;
+  --cinza: #9a9a9a;
+  --linha: #2a2a2a;
+}
+
+/* 3. BASE */
+html { scroll-behavior: smooth; }
+body {
+  font-family: Helvetica, Arial, sans-serif;
+  background: var(--branco);
+  color: var(--preto);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { line-height: 1.1; }
+
+/* 4. TOPO */
+.topo {
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 5%;
+  background: rgba(18, 18, 18, 0.95); color: var(--branco);
+  z-index: 10;
+  backdrop-filter: blur(5px);
+}
+.logo { font-weight: 800; letter-spacing: .25em; font-size: 1.1rem; }
+.menu { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.menu a { font-size: .9rem; color: #cfcfcf; }
+.menu a:hover { color: var(--branco); }
+
+/* 5. HERO  */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 6rem 5% 3rem;
+  color: var(--branco);
+  background: 
+    linear-gradient(135deg, rgba(18,18,18,0.9) 30%, rgba(18,18,18,0.5)),
+    url("../img/hero.jpg") center / cover no-repeat,
+    var(--preto);
+}
+.hero-conteudo { max-width: 650px; }
+.etiqueta { text-transform: uppercase; letter-spacing: .2em; font-size: .8rem; color: #e2a93b; margin-bottom: 1rem; font-weight: 700; }
+.hero h1 { font-size: clamp(2.5rem, 7vw, 5rem); margin-bottom: 1.5rem; }
+.hero p { max-width: 45ch; color: #dedede; margin-bottom: 2rem; font-size: 1.1rem; }
+
+/* 6. BOTÃO */
+.botao {
+  display: inline-block; align-self: flex-start;
+  padding: .9rem 2rem; border: 2px solid var(--branco);
+  background: var(--branco); color: var(--preto);
+  font-weight: 700; cursor: pointer; font-size: 1rem;
+  transition: .2s;
+}
+.botao:hover { background: transparent; color: var(--branco); }
+.escura .botao:hover { background: transparent; color: var(--branco); }
+
+/* 7. SEÇÕES */
+.secao { padding: 6rem 5%; scroll-margin-top: 60px; }
+.secao h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 2rem; }
+.escura { background: var(--preto); color: var(--branco); }
+.texto { max-width: 60ch; margin-bottom: 2rem; color: #555; }
+.escura .texto { color: #b5b5b5; }
+
+/* 8. GRADE */
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.cartao { border: 2px solid var(--preto); padding: 2rem; border-radius: 6px; background: #fafafa; }
+.cartao h3 { margin-bottom: 1rem; }
+.cartao p { margin-bottom: .8rem; color: #555; }
+
+/* 9. CARDÁPIO */
+.filtros { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+.filtro {
+  background: transparent; color: var(--branco);
+  border: 1px solid var(--cinza); padding: .5rem 1.2rem;
+  cursor: pointer; font-size: .95rem; border-radius: 20px;
+}
+.filtro:hover, .filtro.ativo { background: var(--branco); color: var(--preto); }
+.item { border: 1px solid var(--linha); padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; border-radius: 6px; background: rgba(255,255,255,0.03); }
+.item p { color: #b5b5b5; flex-grow: 1; }
+.tag { font-size: .7rem; text-transform: uppercase; letter-spacing: .15em; color: #e2a93b; font-weight: 700; }
+.item.escondido { display: none; }
+
+/* 10. IMAGEM */
+.foto { width: 100%; max-height: 420px; object-fit: cover; border-radius: 8px; background: #eee; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+
+/* 11. FORMULÁRIO */
+.formulario { display: flex; flex-direction: column; gap: .4rem; max-width: 560px; }
+.formulario label { margin-top: 1rem; font-size: .9rem; }
+.formulario input, .formulario select, .formulario textarea {
+  padding: .8rem; font-size: 1rem; font-family: inherit;
+  background: transparent; color: var(--branco); border: 1px solid var(--cinza); border-radius: 4px;
+}
+.formulario select option { color: var(--preto); }
+.formulario input.invalido, .formulario textarea.invalido { border-color: #ff6b6b; }
+.erro { color: #ff8f8f; min-height: 1.1rem; font-size: 0.85rem; }
+.formulario .botao { margin-top: 1.5rem; }
+.sucesso { margin-top: 1rem; font-weight: 700; color: #e2a93b; }
+
+/* 12. RODAPÉ */
+.rodape { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding: 1.5rem 5%; background: #0a0a0a; color: var(--cinza); font-size: .85rem; }
+
+/* 13. CELULAR */
+@media (max-width: 600px) {
+  .topo { flex-direction: column; gap: .5rem; padding: 1rem; }
+  .menu { gap: 1rem; justify-content: center; }
+  .secao { scroll-margin-top: 100px; padding: 4rem 5%; }
+}
